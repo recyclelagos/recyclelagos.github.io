@@ -5,18 +5,14 @@
    dark-mode colours (used when a phone is in dark mode).
    ========================================================= */
 :root {
-  --bg: #ffffff;          /* page background */
+  --bg: #f3f6f1;          /* page background */
   --surface: #ffffff;     /* white sections, cards */
   --ink: #132018;         /* main text */
   --muted: #56655b;       /* secondary text */
   --line: #d6dfd5;        /* borders */
   --green: #14532d;       /* brand green */
   --accent-text: #15803d; /* green headings/highlights */
-  --green-soft: #e8f5ea;  /* light green highlights */
-  --nav: #22b14c;         /* bright green header & footer */
-  --on-nav: #0b1f12;      /* text on the green */
-  --tint: #f5faf6;        /* very light panel (form, ticket) */
-  --notice: #fffbea;      /* pale yellow price note */
+  --green-soft: #dcebdd;  /* light green band */
   --yellow: #f5c518;      /* buttons */
   --on-yellow: #1a1500;   /* text on buttons */
   --wa: #128c4a;          /* WhatsApp button */
@@ -30,7 +26,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #0e1611; --surface: #16211a; --ink: #e6eee7; --muted: #9db0a2; --line: #2a3a2f;
-    --green: #1d6b3c; --accent-text: #f5c518; --green-soft: #1b2c20; --tint: #121c15; --notice: #1f1c0d; --wa: #25d366; --error: #ff8a7a;
+    --green: #1d6b3c; --accent-text: #f5c518; --green-soft: #1b2c20; --wa: #25d366; --error: #ff8a7a;
     color-scheme: dark;
   }
 }
@@ -58,29 +54,28 @@ section[id] { scroll-margin-top: 80px; }
 .btn-yellow { background: var(--yellow); color: var(--on-yellow); }
 .btn-ghost { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 2px; }
-.top a:focus-visible, .top button:focus-visible, footer a:focus-visible { outline-color: var(--on-nav); }
 
 /* ---------- Header ---------- */
-.top { position: sticky; top: 0; z-index: 50; background: var(--nav); color: var(--on-nav); box-shadow: 0 2px 12px rgba(0,0,0,.12); }
+.top { position: sticky; top: 0; z-index: 50; background: var(--surface); border-bottom: 1px solid var(--line); }
 .top-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .7rem; }
 .logo { display: flex; align-items: center; gap: .6rem; font: 800 1.15rem/1.1 var(--display); text-decoration: none; min-width: 0; }
 .logo img { flex: none; width: 44px; height: auto; }
 nav ul { display: flex; align-items: center; gap: 1.5rem; list-style: none; margin: 0; padding: 0; font-weight: 500; }
-nav a { text-decoration: none; font-weight: 600; }
-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.nav-cta { box-shadow: 0 1px 0 rgba(0,0,0,.15); background: var(--yellow); color: var(--on-yellow) !important; padding: .55rem 1rem; border-radius: 999px; font-weight: 600; }
-.menu-btn { display: none; width: 44px; height: 44px; border: 2px solid var(--on-nav); border-radius: 10px; background: transparent; cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
-.menu-btn span { display: block; width: 20px; height: 2px; background: var(--on-nav); border-radius: 2px; transition: transform .2s, opacity .2s; }
+nav a { text-decoration: none; }
+nav a:hover { color: var(--accent-text); }
+.nav-cta { background: var(--yellow); color: var(--on-yellow) !important; padding: .55rem 1rem; border-radius: 999px; font-weight: 600; }
+.menu-btn { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+.menu-btn span { display: block; width: 20px; height: 2px; background: var(--ink); border-radius: 2px; transition: transform .2s, opacity .2s; }
 .menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
 .menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
 @media (max-width: 760px) {
   .menu-btn { display: flex; }
-  nav { position: absolute; left: 0; right: 0; top: 100%; background: var(--nav); box-shadow: 0 8px 16px rgba(0,0,0,.15); display: none; }
+  nav { position: absolute; left: 0; right: 0; top: 100%; background: var(--surface); border-bottom: 1px solid var(--line); display: none; }
   nav.open { display: block; }
   nav ul { flex-direction: column; align-items: stretch; gap: 0; padding: .5rem max(16px, env(safe-area-inset-left)) 1rem; }
-  nav li a { display: block; padding: .85rem 0; border-bottom: 1px solid rgba(11,31,18,.2); }
+  nav li a { display: block; padding: .85rem 0; border-bottom: 1px solid var(--line); }
   nav li:last-child a { border: 0; margin-top: .75rem; text-align: center; padding: .85rem 1rem; }
   .logo { font-size: 1rem; }
 }
@@ -92,7 +87,7 @@ nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .hero h1 em { font-style: normal; color: var(--accent-text); }
 .lede { font-size: 1.15rem; max-width: 34rem; margin-top: 1.25rem; color: var(--muted); }
 .ctas { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
-.ticket { background: var(--tint); border: 1px solid var(--line); border-radius: 14px; padding: 1.5rem; font-family: var(--mono); font-size: .9rem; box-shadow: 0 18px 40px rgba(20,83,45,.12); transform: rotate(1.5deg); min-width: 0; }
+.ticket { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 1.5rem; font-family: var(--mono); font-size: .9rem; box-shadow: 0 18px 40px rgba(20,83,45,.12); transform: rotate(1.5deg); min-width: 0; }
 .ticket h3 { font-family: var(--mono); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin-bottom: .5rem; }
 .ticket .row { display: flex; justify-content: space-between; gap: 1rem; padding-block: .45rem; border-bottom: 1px dashed var(--line); font-variant-numeric: tabular-nums; }
 .ticket .total { display: flex; justify-content: space-between; padding-top: .8rem; font-size: 1.15rem; font-weight: 500; }
@@ -120,7 +115,7 @@ nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 900px) { .services { grid-template-columns: 1fr; } }
 
 /* ---------- Prices ---------- */
-.prices-band { background: var(--bg); border-block: 1px solid var(--line); }
+.prices-band { background: var(--green-soft); }
 .prices { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; align-items: start; }
 .prices-left { min-width: 0; }
 .tbl-wrap { overflow-x: auto; background: var(--surface); border-radius: 12px; border: 1px solid var(--line); }
@@ -131,7 +126,7 @@ td.p, th.p { text-align: right; }
 td.p { font-family: var(--mono); white-space: nowrap; }
 td.ex { color: var(--muted); }
 tr:last-child td { border-bottom: 0; }
-.dist { margin-top: 1rem; background: var(--notice); border: 2px solid var(--yellow); border-radius: 12px; padding: 1rem 1.2rem; display: grid; gap: .35rem; }
+.dist { margin-top: 1rem; background: var(--surface); border: 2px solid var(--yellow); border-radius: 12px; padding: 1rem 1.2rem; display: grid; gap: .35rem; }
 .dist p { color: var(--muted); }
 .dist b { color: var(--ink); font-weight: 600; }
 .note { font-size: .85rem; color: var(--muted); margin-top: .75rem; }
@@ -176,7 +171,7 @@ input, select { font: inherit; font-size: 16px; /* 16px stops iPhones zooming in
 .chip:hover { filter: brightness(1.08); }
 .email { font: 700 1.05rem/1.3 var(--display); color: var(--accent-text); overflow-wrap: anywhere; }
 
-.pf { background: var(--tint); border: 1px solid var(--line); border-radius: 14px; padding: 1.75rem; display: grid; gap: 1rem; }
+.pf { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 1.75rem; display: grid; gap: 1rem; }
 .pf input, .pf select { background: var(--surface); }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
@@ -191,7 +186,7 @@ input, select { font: inherit; font-size: 16px; /* 16px stops iPhones zooming in
 @media (max-width: 480px) { .two { grid-template-columns: 1fr; } .pf { padding: 1.25rem; } }
 
 /* ---------- Footer ---------- */
-footer { padding-block: 2.5rem; background: var(--nav); color: var(--on-nav); font-size: .95rem; font-weight: 500; }
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
 
 @media (prefers-reduced-motion: reduce) {
