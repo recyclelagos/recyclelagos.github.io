@@ -14,7 +14,7 @@ const WHATSAPP_NUMBER = "2349135806684";
 const MATERIALS = [
   { id: "pet",    name: "PET bottles", examples: "Water & soft drink bottles",  price: 200  },
   { id: "carton", name: "Dry cartons", examples: "Boxes and cartons, kept dry", price: null },
-  { id: "cans",   name: "Cans",        examples: "Drink cans",                  price: null }
+  { id: "cans",   name: "Cans",        examples: "Drink cans",                  price: 1000 }
 ];
 
 // Areas shown in the booking form. Keep "Other" last.
