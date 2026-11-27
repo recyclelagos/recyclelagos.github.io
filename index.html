@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eco Lagos Recycling Hub</title>
+  <meta name="description" content="Eco Lagos Recycling Hub buys PET bottles, dry cartons and cans from homes, shops and offices across Lagos and Ogun State. We weigh in front of you and pay on the spot.">
+  <meta name="theme-color" content="#ffffff">
+
+  <!-- Preview when the link is shared on WhatsApp, Facebook, etc. -->
+  <meta property="og:title" content="Eco Lagos Recycling Hub">
+  <meta property="og:description" content="Your waste has value. We pay for PET bottles, dry cartons and cans across Lagos and Ogun State.">
+  <meta property="og:image" content="images/logo.png">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ========== HEADER / MENU ========== -->
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="logo" href="#top">
+        <img src="images/logo.png" alt="Eco Lagos Recycling Hub logo" width="44" height="40">
+        <span>Eco Lagos Recycling Hub</span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="mainNav">
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#prices">Prices</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#pickup" class="nav-cta">Book a pickup</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== HERO ========== -->
+    <section class="hero" id="top">
+      <div class="wrap hero-inner">
+        <div>
+          <p class="label accent">Waste pickup &amp; buyback · Lagos</p>
+          <h1>Your waste has value. <em>We pay for it.</em></h1>
+          <p class="lede">We collect PET bottles, dry cartons and cans from homes, shops and offices across Lagos and Ogun State. We weigh it in front of you and pay on the spot.</p>
+          <div class="ctas">
+            <a class="btn btn-yellow" href="#pickup">Book a free pickup →</a>
+            <a class="btn btn-ghost" href="#prices">See today's prices</a>
+          </div>
+        </div>
+        <div class="ticket" aria-label="Example weigh ticket">
+          <h3>Weigh ticket · Example</h3>
+          <div class="row"><span>PET bottles</span><span>46.5 kg</span></div>
+          <div class="row"><span>Rate</span><span>₦<span class="pet-rate">200</span> / kg</span></div>
+          <div class="total"><span>Paid</span><span id="ticketTotal">₦0</span></div>
+          <span class="stamp">PAID ON PICKUP · TRANSFER OR CASH</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SERVICES ========== -->
+    <section id="services" class="section">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="label">What we do</p>
+          <h2>Pickup for every kind of customer</h2>
+          <p>One bag or a full warehouse, we send the right vehicle.</p>
+        </div>
+        <div class="services">
+          <article class="svc">
+            <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></div>
+            <h3>Homes &amp; estates</h3>
+            <p>Collect your recyclables for a week or two, then book a pickup. Estates can set up a weekly collection point.</p>
+          </article>
+          <article class="svc">
+            <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="1"/><path d="M8 7V4h8v3"/></svg></div>
+            <h3>Offices, shops &amp; restaurants</h3>
+            <p>Scheduled collection of bottles, cans and packaging, with a monthly weight report for your records.</p>
+          </article>
+          <article class="svc">
+            <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 20h20M5 20V9l5 3V9l5 3V5h4v15"/></svg></div>
+            <h3>Factories &amp; bulk sellers</h3>
+            <p>Truck pickup for loads of 500 kg or more, at full price wherever you are. Pickup terms are negotiable for large volumes.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PRICES ========== -->
+    <!-- To change prices, edit the MATERIALS list at the top of js/script.js -->
+    <section id="prices" class="section prices-band">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="label">Buyback prices</p>
+          <h2>What we pay per kilogram</h2>
+          <p>These are our base prices. Materials should be dry and sorted.</p>
+        </div>
+        <div class="prices">
+          <div class="prices-left">
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Material</th><th>Examples</th><th class="p">₦ / kg</th></tr></thead>
+                <tbody id="priceRows"></tbody>
+              </table>
+            </div>
+            <div class="dist">
+              <strong>Pickup price is negotiable</strong>
+              <p>We agree the pickup price with you based on how much you have and how far we travel, since fuel costs more the further we go. <b>Loads of 500 kg or more get the full base price wherever you are.</b></p>
+            </div>
+            <p class="note">For today's price on dry cartons and cans, call or WhatsApp us. Your final price is confirmed when we weigh your materials.</p>
+          </div>
+          <div class="calc">
+            <h3>Estimate your payout</h3>
+            <div class="field">
+              <label for="calcMaterial">Material</label>
+              <select id="calcMaterial"></select>
+            </div>
+            <div class="field">
+              <label for="calcKg">Weight (kg)</label>
+              <input id="calcKg" type="number" min="0" step="0.5" value="20" inputmode="decimal">
+            </div>
+            <div>
+              <p class="label">At base price you could earn about</p>
+              <p class="est" id="calcOut">₦0</p>
+            </div>
+            <p class="calc-note" id="calcNote"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== HOW IT WORKS ========== -->
+    <section id="how" class="section">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="label">How it works</p>
+          <h2>From your door to a new product</h2>
+        </div>
+        <ol class="steps">
+          <li><h3>Sort &amp; bag</h3><p>Keep PET bottles, cartons and cans in separate bags. Cartons must be dry.</p></li>
+          <li><h3>Book a pickup</h3><p>Use the form below or call us. Pickups run Monday to Saturday.</p></li>
+          <li><h3>We weigh &amp; pay</h3><p>Our team weighs everything on a calibrated scale in front of you and pays by transfer or cash.</p></li>
+          <li><h3>We recycle</h3><p>Materials go to licensed processors and come back as new packaging, fibre and metal.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ========== BOOK A PICKUP ========== -->
+    <section id="pickup" class="section pickup-band">
+      <div class="wrap pickup">
+        <div>
+          <div class="sec-head">
+            <p class="label accent">Book a pickup</p>
+            <h2>Tell us what you have</h2>
+            <p>Fill in the form and tap the button. WhatsApp opens with your details ready to send to us. We'll confirm a time within the day.</p>
+          </div>
+
+          <div class="contact">
+            <div class="contact-item">
+              <span class="label">Call or WhatsApp</span>
+
+              <div class="phone">
+                <strong>0913 580 6684</strong>
+                <div class="phone-actions">
+                  <a class="chip chip-wa" href="https://wa.me/2349135806684" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg>
+                    WhatsApp
+                  </a>
+                  <a class="chip chip-call" href="tel:+2349135806684">
+                    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.6 3.6a1 1 0 0 1-.2 1z"/></svg>
+                    Call
+                  </a>
+                </div>
+              </div>
+
+              <div class="phone">
+                <strong>0803 315 6446</strong>
+                <div class="phone-actions">
+                  <a class="chip chip-wa" href="https://wa.me/2348033156446" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg>
+                    WhatsApp
+                  </a>
+                  <a class="chip chip-call" href="tel:+2348033156446">
+                    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.6 3.6a1 1 0 0 1-.2 1z"/></svg>
+                    Call
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <span class="label">Email</span>
+              <a class="email" href="mailto:ecolagosrecyclinghub@gmail.com">ecolagosrecyclinghub@gmail.com</a>
+            </div>
+            <div class="contact-item">
+              <span class="label">Hours</span>
+              <strong>Mon–Sat, 8am–6pm</strong>
+            </div>
+          </div>
+        </div>
+
+        <form class="pf" id="pickupForm" novalidate>
+          <div class="two">
+            <div class="field"><label for="fName">Your name</label><input id="fName" autocomplete="name"></div>
+            <div class="field"><label for="fPhone">Phone number</label><input id="fPhone" type="tel" autocomplete="tel" placeholder="080..."></div>
+          </div>
+          <div class="two">
+            <div class="field"><label for="fArea">Area (LGA)</label><select id="fArea"></select></div>
+            <div class="field"><label for="fKg">Weight (kg)</label><input id="fKg" type="number" min="1" step="0.5" inputmode="decimal" placeholder="e.g. 65"></div>
+          </div>
+          <div class="field" id="fOtherWrap" hidden>
+            <label for="fOther">Your location</label>
+            <input id="fOther" placeholder="Type your area or address">
+          </div>
+          <fieldset class="field">
+            <legend>Materials</legend>
+            <div class="chips" id="fMaterials"></div>
+          </fieldset>
+          <div class="field"><label for="fDate">Preferred day</label><input id="fDate" type="date"></div>
+          <p class="err" id="fErr" role="alert" hidden></p>
+          <button class="btn btn-yellow btn-submit" type="submit">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+            Send pickup request on WhatsApp
+          </button>
+          <p class="ok" id="fOk" hidden>WhatsApp should now be open with your request. Tap send to finish. If it didn't open, <a id="fOkLink" href="#" target="_blank" rel="noopener">tap here</a>.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>© <span id="year">2026</span> Eco Lagos Recycling Hub</span>
+      <span>Keeping Lagos clean, one kilogram at a time.</span>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
