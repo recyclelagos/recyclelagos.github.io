@@ -5,7 +5,7 @@
    dark-mode colours (used when a phone is in dark mode).
    ========================================================= */
 :root {
-  --bg: #f3f6f1;          /* page background */
+  --bg: #ffffff;          /* page background */
   --surface: #ffffff;     /* white sections, cards */
   --ink: #132018;         /* main text */
   --muted: #56655b;       /* secondary text */
